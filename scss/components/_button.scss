@@ -1,0 +1,122 @@
+@import '../variables';
+
+.button {
+  display: inline-flex;                 /* ровное выравнивание текста и иконки */
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background-color: $orange;
+  color: #fff;                          /* базовый цвет текста/иконок */
+  border-radius: 30px;
+  padding: 10px 20px;
+  min-width: clamp(88px, 32vw, 140px);  /* адаптивная ширина вместо жёстких 100px */
+  min-height: 44px;                     /* комфортный тач-таргет */
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1;
+  user-select: none;                    /* на случай, если миксин не подключён */
+
+  /* плавные, но не «всё» подряд */
+  transition:
+          background-color $duration ease-in-out,
+          border-color      $duration ease-in-out,
+          color             $duration ease-in-out,
+          transform         .08s ease-in-out;
+
+  /* чтобы иконки окрашивались вместе с текстом */
+  svg { width: 1em; height: 1em; }
+  svg, span, i, path {
+    transition: color $duration ease-in-out, fill $duration ease-in-out, stroke $duration ease-in-out;
+  }
+  svg path { fill: currentColor; stroke: currentColor; }
+
+  &:hover  { background-color: darken($orange, 8%); }
+  &:active { background-color: darken($orange, 12%); transform: translateY(1px); }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba($orange,.35); }
+  &:disabled,
+  &[aria-disabled='true'] { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* Круглая маленькая кнопка (иконка) */
+  &--circle {
+    width: 32px; height: 32px; min-width: 32px;
+    padding: 0;
+    border-width: 2px;
+    border-radius: 50%;
+    gap: 0;
+  }
+
+  /* Тёмная вариация */
+  &--black {
+    background-color: $black;
+    &:hover  { background-color: lighten($black, 6%); }
+    &:active { background-color: lighten($black, 10%); }
+  }
+
+  /* Обводка: всё через currentColor, чтобы цвета не рассыпались */
+  &--outline {
+    background-color: #fff;
+    color: $orange;
+    border-color: currentColor;
+
+    &:hover,
+    &.is-active {
+      background-color: $orange;
+      color: #fff;
+      border-color: $orange;
+    }
+
+    &:active { background-color: darken($orange, 8%); }
+  }
+
+  /* Кнопка "добавить" с бейджем количества */
+  &--add {
+    svg { margin-right: 2px; }
+    span { font-weight: 600; font-size: 16px; }
+
+    /* поддержка и старого <i>, и нового .button__badge */
+    i,
+    .button__badge {
+      display: inline-block;
+      margin-left: 6px;
+      border-radius: 30px;
+      background-color: currentColor;
+      color: #fff;
+      font-weight: 600;
+      width: 22px; height: 22px;
+      font-style: normal;
+      font-size: 13px; line-height: 22px;
+      position: relative; top: -1px;
+    }
+    &:hover {
+      i, .button__badge { background-color: #fff; color: $orange; }
+    }
+  }
+
+  /* Кнопка корзины — компактнее на мобилке */
+  &--cart {
+    line-height: 1;
+    padding: 12px 16px;
+    span { font-weight: 600; font-size: 16px; white-space: nowrap; }
+    svg { margin-right: 8px; margin-bottom: 1px; }
+  }
+
+  &__delimiter {
+    width: 1px; height: 25px;
+    background-color: rgba(255,255,255,.25);
+    margin: 0 14px;
+  }
+}
+
+/* сверхузкие экраны */
+@media (max-width: 360px) {
+  .button { padding: 10px 14px; min-width: 0; }
+}
+
+/* уважение настройки "уменьшить движение" */
+@media (prefers-reduced-motion: reduce) {
+  .button, .button * { transition: none !important; }
+}

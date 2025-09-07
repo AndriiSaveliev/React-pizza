@@ -1,0 +1,165 @@
+[
+  {
+    "id": 0,
+    "imageUrl": "https://th.bing.com/th/id/R.e9afc071c4bdaf52367c73fbd4f17739?rik=%2fmDUoYsGaZcEhQ&pid=ImgRaw&r=0",
+    "title": "Pepperoni Fresh with Peppers",
+    "types": [
+      0,
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 35,
+    "category": 0,
+    "rating": 4
+  },
+  {
+    "id": 1,
+    "imageUrl": "https://th.bing.com/th/id/OIP.GpB3uDcTf-Ufa8pznOibAAHaHa?w=206&h=206&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+    "title": "Cheese",
+    "types": [
+      0
+    ],
+    "sizes": [
+      26,
+      40
+    ],
+    "price": 24,
+    "category": 0,
+    "rating": 6
+  },
+  {
+    "id": 2,
+    "imageUrl": "https://tse2.mm.bing.net/th/id/OIP.aZDshiVeNGFZq4R00Rm1iAHaHT?pid=Api",
+    "title": "BBQ Chicken",
+    "types": [
+      0
+    ],
+    "sizes": [
+      26,
+      40
+    ],
+    "price": 29,
+    "category": 1,
+    "rating": 4
+  },
+  {
+    "id": 3,
+    "imageUrl": "https://img.freepik.com/premium-photo/hawaiian-pizza-isolated-on-a-white_136401-2329.jpg",
+    "title": "Sweet and Sour Chicken",
+    "types": [
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 27,
+    "category": 2,
+    "rating": 2
+  },
+  {
+    "id": 4,
+    "imageUrl": "https://th.bing.com/th/id/OIP.kwiclP4-oOFo_Mdt9VtGCQHaHx?w=206&h=217&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+    "title": "Cheeseburger Pizza",
+    "types": [
+      0,
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 41,
+    "category": 3,
+    "rating": 8
+  },
+  {
+    "id": 5,
+    "imageUrl": "https://static.vecteezy.com/system/resources/previews/043/615/527/non_2x/pepperoni-pizza-on-isolated-transparent-background-png.png",
+    "title": "Crazy Pepperoni",
+    "types": [
+      0
+    ],
+    "sizes": [
+      30,
+      40
+    ],
+    "price": 58,
+    "category": 2,
+    "rating": 2
+  },
+  {
+    "id": 6,
+    "imageUrl": "https://th.bing.com/th/id/OIP.6a_AccS9r1I2fHP71PF3OQHaHQ?w=212&h=208&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+    "title": "Pepperoni",
+    "types": [
+      0,
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 67,
+    "category": 1,
+    "rating": 9
+  },
+  {
+    "id": 7,
+    "imageUrl": "https://th.bing.com/th/id/OIP.llIdbuh674ESMlTn-pkBLwHaHa?w=174&h=180&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+    "title": "Margherita",
+    "types": [
+      0,
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 45,
+    "category": 4,
+    "rating": 10
+  },
+  {
+    "id": 8,
+    "imageUrl": "https://th.bing.com/th/id/OIP.-DipHNTQrejPL7KWx4yBVQHaHa?w=190&h=190&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3",
+    "title": "Four Seasons",
+    "types": [
+      0,
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 39,
+    "category": 5,
+    "rating": 10
+  },
+  {
+    "id": 9,
+    "imageUrl": "https://th.bing.com/th/id/OIP.1oJXpPlAABgYgnrxKe5w_QHaHa?w=193&h=194&c=7&r=0&o=5&dpr=2&pid=1.7",
+    "title": "Vegetables and Mushrooms 🌱",
+    "types": [
+      0,
+      1
+    ],
+    "sizes": [
+      26,
+      30,
+      40
+    ],
+    "price": 28,
+    "category": 5,
+    "rating": 7
+  }
+]

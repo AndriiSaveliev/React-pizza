@@ -1,0 +1,37 @@
+@import '../variables';
+
+// Цвета
+$category-bg: #f9f9f9;
+$category-active-bg: #282828;
+$category-hover-darken: 2%;
+$category-active-darken: 5%;
+
+.categories {
+  ul {
+    display: flex;
+    gap: 10px; // вместо margin-right
+
+    li {
+      background-color: $category-bg;
+      padding: 13px 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+      @include noselect();
+
+      &:hover {
+        background-color: darken($category-bg, $category-hover-darken);
+      }
+
+      &:active {
+        background-color: darken($category-bg, $category-active-darken);
+      }
+
+      &.active {
+        background-color: $category-active-bg;
+        color: #fff;
+      }
+    }
+  }
+}

@@ -1,0 +1,525 @@
+/* ========= импорт твоих зависимостей ========= */
+@import 'variables';
+@import 'libs/normalize';
+@import 'components/all';
+
+/* ========= безопасные дефолты на случай отсутствия значений в variables ========= */
+$container-width: 1200px !default;
+$gray-line: #f6f6f6 !default;
+$orange: #fe5f1e !default;
+$black: #232323 !default;
+$duration: .15s !default;
+
+:root {
+  --page-pad: 16px; /* если не задано где-то выше */
+}
+
+/* ========= базовые улучшения ========= */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #ffeb99 ; // твой цвет стены
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid $orange;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ========= оболочка ========= */
+.wrapper {
+  width: min(1100px, 90%);
+  margin: 50px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 40px;
+  min-height: 100vh;
+
+  @media (max-width: 480px) {
+    margin: 24px auto;
+    border-radius: 8px;
+  }
+}
+
+/* ========= контент и сетка каталога ========= */
+.content {
+  padding: 40px 0;
+
+  &__title {
+    margin: 35px 0;
+  }
+
+  &__items {
+    display: grid;
+    gap: 16px;
+
+    /* десктоп → планшет */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    @media (max-width: 1200px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px)  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* телефон: ДВЕ колонки */
+    @media (max-width: 600px)  { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+
+    /* очень узкие экраны — одна колонка */
+    @media (max-width: 360px)  { grid-template-columns: 1fr; }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media (max-width: 1260px)  {
+      flex-direction: column-reverse;
+
+      /* ====== Категории (горскролл на мобиле) ====== */
+      .categories {
+        width: 100%;
+        overflow: visible;
+
+        ul {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        li { flex: 0 0 auto; }
+
+        button, a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 8px 14px;
+          border-radius: 999px;
+          background: #f3f3f3;
+          font-weight: 600;
+          font-size: 14px;
+          white-space: nowrap;
+          border: 1px solid transparent;
+          user-select: none;
+          cursor: pointer;
+          transition: background-color .2s ease, border-color .2s ease;
+
+          &:hover { background: #ececec; }
+          &.active {
+            background: #fff;
+            border-color: rgba(0,0,0,.08);
+            box-shadow: 0 2px 4px rgba(0,0,0,.06);
+            cursor: default;
+          }
+        }
+      }
+
+      /* ====== Мобилка: горизонтальный скролл + снап ====== */
+      @media (max-width: 600px) {
+        .content__top {
+          margin-inline: calc(-1 * var(--page-pad));
+          padding-inline: var(--page-pad);
+        }
+
+        .categories { overflow: hidden; }
+
+        .categories ul {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          scroll-snap-type: x mandatory;
+          gap: 8px;
+          padding-block: 6px;
+          padding-inline: 2px;
+
+          scrollbar-width: none;
+          &::-webkit-scrollbar { display: none; }
+        }
+
+        .categories li { scroll-snap-align: start; }
+
+        .categories button,
+        .categories a {
+          font-size: 13px;
+          padding: 8px 12px;
+        }
+      }
+
+      /* ====== планшеты: одна строка со скроллом (опционально) ====== */
+      @media (min-width: 601px) and (max-width: 1260px) {
+        .categories ul {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: thin;
+        }
+      }
+    }
+  }
+}
+
+/* ========= контейнер ========= */
+.container {
+  width: min($container-width, 100%);
+  padding-inline: var(--page-pad);
+  margin: 0 auto;
+
+  &--cart {
+    max-width: 820px;
+    margin: 90px auto;
+
+    .content__title { margin: 0; }
+  }
+}
+
+/* ========= корзина ========= */
+.cart {
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .content__title {
+    display: flex;
+    align-items: center;
+    font-size: 32px;
+    color: $black; /* чтобы работал currentColor у иконки */
+
+    svg {
+      position: relative;
+      top: -2px;
+      width: 30px;
+      height: 30px;
+      margin-right: 10px;
+
+      path {
+        stroke: currentColor;
+        stroke-width: 1.9;
+        transition: stroke $duration ease;
+      }
+    }
+  }
+
+  .content__items { display: block; }
+
+  /* ====== Очистить корзину ====== */
+  &__clear {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    @include noselect();
+
+    span {
+      display: inline-block;
+      margin-left: 7px;
+      color: #b6b6b6;
+      font-size: 18px;
+      transition: color $duration ease;
+    }
+
+    svg path { transition: stroke $duration ease; }
+
+    &:hover {
+      svg path { stroke: darken(#b6b6b6, 50); }
+      span { color: darken(#b6b6b6, 50); }
+    }
+  }
+
+  /* ====== Позиция корзины: GRID ====== */
+  &__item {
+    display: grid;
+    grid-template-columns: 92px 1fr auto auto auto; /* img | info | count | price | remove */
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    border-top: 1px solid $gray-line;
+    padding-top: 30px;
+    margin-top: 30px;
+
+    /* изображение */
+    &-img {
+      display: flex;
+      align-items: center;
+
+      img {
+        width: 80px;
+        height: 80px;
+        display: block;
+        object-fit: contain;
+      }
+    }
+
+    /* инфо */
+    &-info {
+      display: grid;
+      align-content: center;
+      gap: 6px;
+
+      h3 {
+        font-weight: bold;
+        font-size: 22px;
+        line-height: 27px;
+        letter-spacing: 0.01em;
+      }
+
+      p {
+        font-size: 18px;
+        color: #8d8d8d;
+      }
+    }
+
+    /* счётчик */
+    &-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      justify-self: start;
+
+      &-minus { svg path:first-of-type { display: none; } }
+      b { font-size: 22px; }
+    }
+
+    /* цена */
+    &-price {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: end;
+
+      b {
+        font-weight: bold;
+        font-size: 22px;
+        letter-spacing: 0.01em;
+      }
+    }
+
+    /* удалить */
+    &-remove {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      justify-self: end;
+
+      .button {
+        border-color: darken($gray-line, 10);
+        transition: background-color .2s ease, border-color .2s ease, transform .1s ease;
+
+        svg {
+          width: 11.5px;
+          height: 11.5px;
+          position: relative;
+        }
+
+        &:hover,
+        &:active {
+          border-color: darken($gray-line, 80);
+          background-color: darken($gray-line, 80);
+        }
+      }
+
+      svg {
+        transform: rotate(45deg);
+        path { fill: darken($gray-line, 15); transition: fill $duration ease; }
+      }
+    }
+
+    /* мобильная перекомпоновка */
+    @media (max-width: 600px) {
+      grid-template-columns: 72px 1fr auto;
+      grid-template-areas:
+        "img info remove"
+        "img count price";
+
+      &-img   { grid-area: img; }
+      &-info  { grid-area: info; }
+      &-count { grid-area: count; justify-self: start; }
+      &-price { grid-area: price; justify-self: end; }
+      &-remove{ grid-area: remove; justify-self: end; }
+    }
+  }
+
+  /* ====== Итого / нижняя панель ====== */
+  &__bottom {
+    margin: 50px 0;
+
+    &-details {
+      display: flex;
+      justify-content: space-between;
+
+      span {
+        font-size: 22px;
+
+        &:last-of-type b { color: $orange; }
+      }
+    }
+
+    &-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+
+      .go-back-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 210px;
+        min-height: 44px;
+        border-color: darken($gray-line, 10);
+        transition: background-color .2s ease, border-color .2s ease, transform .1s ease;
+
+        span {
+          color: darken($gray-line, 20);
+          font-weight: 600;
+        }
+
+        &:hover {
+          background-color: darken($gray-line, 90);
+          border-color: darken($gray-line, 90);
+          span { color: $gray-line; }
+        }
+
+        svg {
+          margin-right: 12px;
+          path { fill: transparent; stroke-width: 2; transition: stroke $duration ease; }
+        }
+      }
+
+      .pay-btn {
+        font-size: 16px;
+        font-weight: 600;
+        width: 210px;
+        padding: 16px;
+        min-height: 44px;
+        transition: background-color .2s ease, transform .1s ease;
+      }
+    }
+
+    /* ====== липкая панель (десктоп) — можно отключить, если не нужно ====== */
+    @media (min-width: 901px){
+      position: sticky;
+      bottom: var(--page-pad);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+    @media (max-width: 900px){
+      position: static;
+      box-shadow: none;
+      padding: 0;
+    }
+  }
+
+  /* ====== пустая корзина ====== */
+  &--empty {
+    margin: 0 auto;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    padding-inline: var(--page-pad);
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 145.4%;
+      letter-spacing: 0.01em;
+      color: #777777;
+    }
+
+    icon { position: relative; top: 2px; }
+
+    img {
+      display: block;
+      width: 300px;
+      margin: 45px auto 60px;
+    }
+
+    .button--black {
+      padding: 12px 0 14px;
+      width: 230px;
+      margin: 0 auto;
+      font-weight: 600;
+      font-size: 18px;
+      min-height: 44px;
+    }
+  }
+
+  /* ====== кнопка "добавить" (универсальная) ====== */
+  .button--add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: 1px solid $orange;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
+
+    &:hover {
+      background: $orange;
+      color: #fff;
+    }
+
+    b { font-weight: 600; }
+
+    @media (max-width: 600px) {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 20px;
+      gap: 4px;
+
+      b { font-size: 12px; }
+    }
+  }
+}
+.pizza-block__price {
+  display: inline-flex;
+  align-items: baseline; /* выравниваем символы по базовой линии */
+  gap: 4px;
+  white-space: nowrap;
+
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+
+  .currency {
+    font-size: 16px;  /* чуть меньше $ */
+    margin-left: 2px;
+  }
+
+  .value {
+    font-size: 20px;
+    font-weight: 800;
+  }
+}
+
+.pizza-block__bottom .button,
+.pizza-block__bottom .button--add,
+.button--compact {
+  min-width: 0 !important;
+  padding: 8px 14px;
+  line-height: 1.1;
+}

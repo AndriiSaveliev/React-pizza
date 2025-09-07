@@ -1,0 +1,131 @@
+@import '../variables';
+
+.pizza-block {
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+  text-align: center;
+  margin-bottom: 65px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 15px;
+  background: #fff;
+  min-width: 0;
+
+  &__wrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 8px;
+
+    line-height: 1.2;
+    min-height: calc(1.2em * 2);
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;      // максимум 2 строки
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__selector {
+    display: grid;
+    grid-template-rows: 1fr 1fr; // як і було: 2 ряди (тип + розмір)
+    gap: 6px;
+    background: #f3f3f3;
+    border-radius: 10px;
+    padding: 6px;
+    min-height: 112px;
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 6px;
+      flex: 1;                  // важливо
+      height: 100%;             // розтягуємо ul на весь блок
+      align-items: stretch;
+      justify-items: stretch;
+      grid-auto-rows: 1fr;      // щоб усі рядки були рівні
+
+      li {
+        width: 100%;
+        height: 100%;           // займає всю комірку
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-weight: 600;
+        font-size: 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        user-select: none;
+
+        &.active {
+          background: #fff;
+          box-shadow: 0 2px 4px rgba(0,0,0,.06);
+          cursor: default;
+        }
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* цена слева, кнопка справа */
+    gap: 10px;
+  }
+
+  &__price {
+    font-weight: bold;
+    font-size: 22px;
+    line-height: 27px;
+    letter-spacing: 0.015em;
+  }
+}
+
+/* Мобилка */
+@media (max-width: 600px) {
+  .pizza-block {
+    max-width: none;
+    padding: 12px;
+    border-radius: 10px;
+
+    &__title {
+      font-size: 17px;
+    }
+
+    &__selector {
+      min-height: 104px;
+
+      ul {
+        min-height: 46px;
+
+        li {
+          height: 34px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+  /* Десктоп — гарантуємо поведінку саме на великих екранах */
+  @media (min-width: 1025px) {
+    .pizza-block__selector ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+}
